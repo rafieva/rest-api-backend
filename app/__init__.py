@@ -48,6 +48,11 @@ def create_app(config_object=Config):
         """Simple liveness probe -- handy for uptime checks and load balancers."""
         return jsonify({"status": "ok"}), 200
 
+    @app.route("/", methods=["GET"])
+    def index():
+        """Serve the demo single-page front-end (static/index.html)."""
+        return app.send_static_file("index.html")
+
     # Create database tables on first startup if they don't exist yet.
     with app.app_context():
         db.create_all()
